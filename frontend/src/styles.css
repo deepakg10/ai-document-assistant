@@ -1,0 +1,94 @@
+:root {
+  color-scheme: light dark;
+  --page: #ffffff;
+  --shelf: #e9eef8;
+  --ink: #14213f;
+  --soft: #55617d;
+  --rule: #cfd8ea;
+  --accent: #234bb5;
+  --on-accent: #ffffff;
+  --marker: #ffe14d;
+  --marker-ink: #14213f;
+  --error: #a81f24;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101829;
+    --shelf: #0a101e;
+    --ink: #e7ecf8;
+    --soft: #9daac8;
+    --rule: #2b3854;
+    --accent: #9db7ff;
+    --on-accent: #101829;
+    --error: #ff9a98;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 1rem/1.5 'Figtree Variable', sans-serif; }
+h1, h2, p, ul, blockquote { margin: 0; padding: 0; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+.primary { background: var(--accent); color: var(--on-accent); font-weight: 650; padding: 10px 22px; border-radius: 4px; }
+.error { color: var(--error); font-weight: 550; }
+.page-error { padding: 48px 24px; }
+
+.shell { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: 100vh; }
+.shell > header { background: var(--shelf); padding: 28px 20px; display: flex; flex-direction: column; gap: 28px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.shell > header h1 { font: 600 1.375rem/1.2 'Literata Variable', serif; }
+.shelf { padding: 0 0 8px; }
+.shelf.dragging { outline: 2px dashed var(--accent); outline-offset: 8px; }
+.shelf h2 { font-size: 0.9375rem; font-weight: 650; margin-bottom: 8px; }
+.shelf ul { list-style: none; }
+.shelf li { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--rule); padding: 8px 0; }
+.shelf label { display: flex; gap: 10px; align-items: center; flex: 1; min-width: 0; font-size: 0.9375rem; }
+.shelf label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shelf li svg { width: 16px; display: block; stroke: var(--soft); stroke-width: 1.5; stroke-linecap: round; }
+.shelf li > button { padding: 4px; }
+.shelf li button:hover svg { stroke: var(--error); }
+.confirm { display: flex; gap: 10px; font-size: 0.875rem; font-weight: 600; }
+.confirm button:first-child { color: var(--error); }
+.add { width: 100%; border: 1px solid var(--accent); color: var(--accent); font-weight: 600; padding: 8px 12px; border-radius: 4px; margin: 12px 0 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hint, .foot, .note { color: var(--soft); font-size: 0.875rem; }
+.shelf .error { font-size: 0.875rem; margin-top: 12px; display: grid; gap: 8px; overflow-wrap: anywhere; }
+.foot { margin-top: auto; display: grid; gap: 12px; justify-items: start; }
+.foot button { color: var(--accent); font-weight: 600; }
+
+.shell main { padding: 40px 48px 80px; max-width: 1160px; width: 100%; }
+.ask label { display: block; font: 600 1.75rem/1.25 'Literata Variable', serif; margin-bottom: 14px; }
+.ask div { display: flex; gap: 8px; }
+.ask input, .login input { flex: 1; min-width: 0; padding: 10px 14px; background: var(--page); border: 1px solid var(--soft); border-radius: 4px; }
+.shell main > .error { margin-top: 12px; }
+
+/* The answer runs like a book page, and its sources sit beside it as margin notes. */
+.exchange { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 12px 48px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--rule); align-items: start; }
+.exchange h2 { grid-column: 1 / -1; font-size: 1.0625rem; font-weight: 650; overflow-wrap: anywhere; }
+.prose { font: 400 1.25rem/1.65 'Literata Variable', serif; max-width: 34em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.nothing { color: var(--soft); }
+.note { margin-top: 12px; }
+.cite, .number { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 3px; background: var(--shelf); color: var(--accent); font: 650 0.8125rem/1 'Figtree Variable', sans-serif; vertical-align: 0.12em; }
+.cite[aria-pressed='true'], .open .number { background: var(--marker); color: var(--marker-ink); }
+.source { border-top: 1px solid var(--rule); }
+.source:last-child { border-bottom: 1px solid var(--rule); }
+.source-head { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; padding: 10px 0; font-weight: 600; font-size: 0.9375rem; overflow-wrap: anywhere; }
+.source-head small { display: block; font-weight: 400; color: var(--soft); font-size: 0.875rem; }
+.number { flex: none; margin-top: 1px; }
+blockquote { font: 400 0.9375rem/1.6 'Literata Variable', serif; white-space: pre-line; padding: 0 0 16px 34px; max-height: 380px; overflow: auto; overflow-wrap: anywhere; }
+mark { background: var(--marker); color: var(--marker-ink); padding: 0 1px; }
+
+.login { max-width: 380px; margin: 0 auto; padding: 18vh 20px 40px; }
+.login h1 { font: 600 2.25rem/1.15 'Literata Variable', serif; margin-bottom: 24px; }
+.login form { display: grid; gap: 16px; }
+.login label { display: grid; gap: 4px; font-weight: 600; }
+
+@media (max-width: 980px) {
+  .exchange { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .shell > header { position: static; height: auto; padding: 20px 16px; gap: 16px; }
+  .shell main { padding: 28px 16px 48px; }
+  .ask label { font-size: 1.5rem; }
+  .prose { font-size: 1.125rem; }
+}
